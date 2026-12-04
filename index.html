@@ -1189,7 +1189,6 @@ VIEWS.busca = () => {
   <div class="card flex flex-col items-center gap-2 text-center px-4 py-6" style="background:var(--soft)">
     <span class="ph block" style="width:128px;height:88px;border-radius:16px;background:#F3FFD6" aria-hidden="true">${phSvg('empty')}</span>
     <p class="text-[20px] font-bold mt-1">Nenhum item pronto encontrado</p>
-    <p class="text-[13px] mut">Mas ${tal} talentos de joalheria, artesanato e design aceitam encomendas personalizadas.</p>
     <button type="button" class="btn pri mt-2" style="min-height:56px" data-a="publishForm" data-kind="mural" data-title="${esc(S.query)}">${ic('plus', 16, 2.5)}Publicar pedido no Mural</button>
     <button type="button" class="btn tonal" data-a="seeCat" data-id="artesanato">Ver ${tal} talentos de artesanato${ic('chev', 16)}</button>
     ${priceOn ? `<button type="button" class="btn txt sm text-[13px] underline underline-offset-2" data-a="rmPrice">Remover filtro de preço</button>` : ''}
