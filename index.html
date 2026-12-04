@@ -838,7 +838,7 @@ VIEWS.produto = () => {
   <div class="pd-sheet" style="flex:1 0 auto">
     <div class="flex items-center" style="gap:8px"><span class="tag">${esc(cat)}</span><span class="tag ${it.agenda ? 'okt' : ''}">${statusTag(it)}</span></div>
     <div class="flex flex-col" style="gap:4px">
-      <div class="flex items-start justify-between" style="gap:16px"><h1 style="margin:0;font:800 25px/32px var(--disp);letter-spacing:-.015em;min-width:0">${esc(it.title)}</h1><span class="flex flex-col items-end flex-none" style="text-align:right"><span class="text-[10px] mut" style="line-height:16px">${esc(lbl)}</span><span class="num" style="font:800 ${it.price ? '25px/32px' : '20px/28px'} var(--disp);color:var(--pri-d);white-space:nowrap">${esc(val)}</span></span></div>
+      <div class="flex items-center justify-between" style="gap:16px;align-items:center"><h1 style="margin:0;font:800 25px/32px var(--disp);letter-spacing:-.015em;min-width:0">${esc(it.title)}</h1><span class="flex flex-col items-end flex-none" style="text-align:right"><span class="text-[10px] mut" style="line-height:16px">${esc(lbl)}</span><span class="num" style="font:800 ${it.price ? '25px/32px' : '20px/28px'} var(--disp);color:var(--pri-d);white-space:nowrap">${esc(val)}</span></span></div>
       <p class="text-[13px] mut flex items-center" style="gap:4px;margin:0">${star}<b style="color:var(--ink)">${esc(it.rating)}</b>(${it.n} avaliações) · ${it.n + 9} pedidos feitos</p>
     </div>
     <div class="flex items-center" style="gap:16px;padding:8px;border-radius:24px;background:var(--soft)">
