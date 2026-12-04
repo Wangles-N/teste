@@ -995,7 +995,7 @@ function profileView(id) {
     : `<button type="button" class="ib mini${fav ? ' on' : ''}" aria-label="${fav ? 'Remover dos favoritos' : 'Favoritar'}" aria-pressed="${fav}" data-a="fav" data-id="${id}"><i class="mc">${ic(fav ? 'heartF' : 'heart', 16)}</i></button>`;
   const status = mine ? (S.me.aceitando ? '<b style="color:var(--ok)">●</b>&nbsp;Aceitando pedidos' : 'Agenda pausada') : '<b style="color:var(--ok)">●</b>&nbsp;Aceitando pedidos';
   const verif = (!mine || S.logged) ? `<span class="tag okt" role="img" aria-label="Perfil verificado" title="Verificado" style="width:24px;height:24px;padding:0;justify-content:center;flex:none"><span class="vf">${ic('shield', 16, 2.2)}</span></span>` : '<span></span>';
-  const rate = mine ? `<span class="text-[13px] mut flex items-center" style="white-space:nowrap;gap:4px" aria-label="Sem avaliações">${ic('star', 16, 1.6)}–</span>` : `<span class="text-[13px] font-bold flex items-center" style="gap:4px">${star}${s.rating}</span>`;
+  const rate = mine ? '' : `<span class="text-[13px] font-bold flex items-center" style="gap:4px">${star}${s.rating}</span>`;
   const chipS = 'flex:1;padding:0 8px;font-size:13px;line-height:20px';
   return `
 ${S.linksOpen ? '<button type="button" style="position:absolute;inset:0;border:0;padding:0;background:transparent;z-index:11" aria-label="Fechar menu de links" data-a="links"></button>' : ''}
