@@ -1103,7 +1103,6 @@ VIEWS.chat = () => {
   <span class="tag self-center">Hoje</span>
   ${msgs}
   ${S.typing ? `<div class="bubble-them self-start px-4 py-2 typing flex gap-1" aria-label="${esc(c.name.split('·')[0])} está digitando"><span></span><span></span><span></span></div>` : ''}
-  <div class="flex gap-2"><button type="button" class="chip flex-1 text-[13px]" style="background:var(--tint);border-color:var(--tint);color:var(--pri-d);padding:0 8px" data-a="quick" data-msg="Podemos combinar a entrega no Bloco B?">${ic('pin', 16)}Combinar no Bloco B</button><button type="button" class="chip flex-1 text-[13px]" style="background:var(--tint);border-color:var(--tint);color:var(--pri-d);padding:0 8px" data-a="quick" data-msg="Que tal marcarmos a entrega para 28/out, às 12h?">${ic('cal', 16)}Marcar entrega</button></div>
   <p class="text-[13px] mut flex items-center gap-1 justify-center">${ic('lock', 16)}Conversa registrada para a segurança de ambos.</p>
 </main>
 ${(() => { const m = c.msgs.find(x => x.t === 'proposal'); if (!m) return ''; const acc = m.status === 'accepted', half = m.total / 2, op = !!S.propOpen; return `<section class="pdock" aria-label="Proposta de serviço #${m.id}">
