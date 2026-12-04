@@ -1586,5 +1586,28 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('pageshow', fit);
 })();
 </script>
+<script>
+(function(){
+  var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!sa||ios) return;
+  var st=document.createElement('style');
+  st.textContent='html,body{position:relative!important;inset:auto!important;overflow:hidden!important;margin:0}'+
+   '.phone-wrap{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important}'+
+   '.nav{margin-bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 24px)!important}'+
+   '.pd-bar{padding-bottom:calc(max(24px,env(safe-area-inset-bottom,0px)) + 24px)!important}';
+  document.head.appendChild(st);
+  function fit(){
+    var vv=window.visualViewport;
+    var h=Math.min(innerHeight,document.documentElement.clientHeight||innerHeight,vv?vv.height:innerHeight);
+    var w=document.getElementById('phoneWrap'); if(!w) return;
+    w.style.setProperty('height',h+'px','important');
+    document.documentElement.style.height=document.body.style.height=h+'px';
+  }
+  fit();
+  addEventListener('resize',fit); addEventListener('orientationchange',function(){setTimeout(fit,300)});
+  addEventListener('pageshow',fit); if(window.visualViewport) visualViewport.addEventListener('resize',fit);
+})();
+</script>
 </body>
 </html>
