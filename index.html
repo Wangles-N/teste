@@ -1558,23 +1558,26 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 </script>
 <script>
-/* iPhone (app instalado): o iOS informa uma altura menor que a tela quando a barra de status é translúcida,
-   deixando uma faixa vazia embaixo. Aqui o app usa a altura real da tela. */
+/* iPhone (app instalado): com a barra de status translúcida o iOS informa uma área menor que a tela
+   (falta a altura da barra de status) e recorta elementos "fixed" nessa área. Aqui o app usa a altura
+   real da tela e sai do modo fixed, para que nada fique cortado nem sobre faixa vazia embaixo. */
 (function () {
   var sa = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   if (!sa) return;
+  var st = document.createElement('style');
+  st.textContent = 'html,body{position:relative!important;inset:auto!important;overflow:hidden!important;margin:0}' +
+    '.phone-wrap{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important}';
+  document.head.appendChild(st);
   function fit() {
     var land = window.matchMedia && matchMedia('(orientation: landscape)').matches;
     var sh = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
-    var h = Math.max(sh, window.innerHeight);
+    var h = Math.max(sh, window.innerHeight) + 'px';
     var w = document.getElementById('phoneWrap');
     if (!w) return;
-    w.style.setProperty('height', h + 'px', 'important');
-    w.style.setProperty('bottom', 'auto', 'important');
-    document.documentElement.style.setProperty('height', h + 'px', 'important');
-    document.body.style.setProperty('height', h + 'px', 'important');
-    document.documentElement.style.setProperty('bottom', 'auto', 'important');
-    document.body.style.setProperty('bottom', 'auto', 'important');
+    w.style.setProperty('height', h, 'important');
+    document.documentElement.style.setProperty('height', h, 'important');
+    document.body.style.setProperty('height', h, 'important');
+    window.scrollTo(0, 0);
   }
   fit();
   addEventListener('resize', fit);
