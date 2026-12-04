@@ -1557,5 +1557,30 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 </script>
+<script>
+/* iPhone (app instalado): o iOS informa uma altura menor que a tela quando a barra de status é translúcida,
+   deixando uma faixa vazia embaixo. Aqui o app usa a altura real da tela. */
+(function () {
+  var sa = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (!sa) return;
+  function fit() {
+    var land = window.matchMedia && matchMedia('(orientation: landscape)').matches;
+    var sh = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+    var h = Math.max(sh, window.innerHeight);
+    var w = document.getElementById('phoneWrap');
+    if (!w) return;
+    w.style.setProperty('height', h + 'px', 'important');
+    w.style.setProperty('bottom', 'auto', 'important');
+    document.documentElement.style.setProperty('height', h + 'px', 'important');
+    document.body.style.setProperty('height', h + 'px', 'important');
+    document.documentElement.style.setProperty('bottom', 'auto', 'important');
+    document.body.style.setProperty('bottom', 'auto', 'important');
+  }
+  fit();
+  addEventListener('resize', fit);
+  addEventListener('orientationchange', function () { setTimeout(fit, 300); });
+  addEventListener('pageshow', fit);
+})();
+</script>
 </body>
 </html>
