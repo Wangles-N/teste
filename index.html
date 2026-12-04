@@ -904,7 +904,6 @@ VIEWS.eventos = () => {
 <div class="band">
 <header class="hdr" style="padding-left:16px;padding-right:16px"><h2 style="text-align:left;font-size:25px;font-weight:800">Eventos no campus</h2></header>
 <div class="px-4 flex flex-col gap-2">
-  <div class="seg" role="tablist" aria-label="Seção de eventos"><button type="button" role="tab" aria-selected="${e.seg === 'agenda'}" data-a="evSeg" data-id="agenda">Agenda</button><button type="button" role="tab" aria-selected="${e.seg === 'vagas'}" data-a="evSeg" data-id="vagas">Vagas p/ expor <span class="cnt">3</span></button></div>
   ${e.seg === 'agenda' ? `<div><div class="flex items-center justify-between"><button type="button" class="ib nb" aria-label="Semana anterior" data-a="evWeek" data-d="-1" ${e.week === 0 ? 'disabled style="opacity:.35"' : ''}>${ic('chevL', 20)}</button><span class="text-[16px] font-bold">Outubro 2026</span><button type="button" class="ib nb" aria-label="Próxima semana" data-a="evWeek" data-d="1" ${e.week === 1 ? 'disabled style="opacity:.35"' : ''}>${ic('chev', 20)}</button></div><div class="flex gap-1">${strip}</div></div>` : ''}
 </div>
 </div>
