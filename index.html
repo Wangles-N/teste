@@ -1563,7 +1563,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
    real da tela e sai do modo fixed, para que nada fique cortado nem sobre faixa vazia embaixo. */
 (function () {
   var sa = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-  if (!sa) return;
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!sa || !ios) return; /* só no iPhone/iPad: no Android a altura da janela já vem certa */
   var st = document.createElement('style');
   st.textContent = 'html,body{position:relative!important;inset:auto!important;overflow:hidden!important;margin:0}' +
     '.phone-wrap{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important}';
