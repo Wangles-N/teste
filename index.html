@@ -1017,8 +1017,8 @@ ${S.linksOpen ? '<button type="button" style="position:absolute;inset:0;border:0
   ${tabBody}
   </div>
 </main>
-<div class="flex-none flex" style="padding:8px 16px;gap:8px;border-top:1.5px solid var(--line);background:#fff">
-  ${mine ? `<button type="button" class="btn" style="flex:1;min-height:56px;background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(91,33,196,.28)" data-a="go" data-r="editar">${ic('edit', 16)}Editar perfil</button>`
+<div class="flex-none flex" style="${mine ? 'display:none;' : ''}padding:8px 16px;gap:8px;border-top:1.5px solid var(--line);background:#fff">
+  ${mine ? ''
   : `<button type="button" class="btn" style="flex:1;min-height:56px;background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(91,33,196,.28)" data-a="askQuote" data-id="">${ic('wa', 20)}Solicitar orçamento</button><button type="button" class="btn" style="width:56px;min-height:56px;padding:0;flex:none" aria-label="Indicar perfil" title="Indicar perfil" data-a="share" data-id="${id}">${ic('share', 20)}</button>`}
 </div>
 ${navBar(mine ? 'perfil-me' : (S.stack.includes('pedidos') ? 'pedidos' : 'home'))}`;
