@@ -217,9 +217,10 @@ button.card:hover{box-shadow:0 6px 18px rgba(74,26,163,.14)}
 .sheet .scroll{padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
 .grab{width:40px;height:4px;border-radius:4px;background:var(--line2);margin:8px auto 4px;flex:none}
 @keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
-.toast{position:absolute;left:16px;right:16px;bottom:96px;z-index:30;background:var(--pri);color:#fff;border-radius:16px;padding:16px 16px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 10px 24px rgba(16,16,17,.3);transition:opacity .2s,transform .2s}
+.toast{position:absolute;left:16px;right:16px;top:calc(var(--sat,0px) + 8px);bottom:auto;z-index:80;animation:toastIn .22s ease-out;background:var(--pri);color:#fff;border-radius:16px;padding:16px 16px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 10px 24px rgba(16,16,17,.3);transition:opacity .2s,transform .2s}
 .toast svg{color:var(--amber);flex:none}
 .toast[hidden]{display:none!important}
+@keyframes toastIn{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
 /* flex children of scroll areas keep their size */
 .scroll>*{flex-shrink:0}
 /* ---- violet band: secondary color surface (30%) ---- */
