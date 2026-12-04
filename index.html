@@ -161,6 +161,8 @@ button.card:hover{box-shadow:0 6px 18px rgba(74,26,163,.14)}
 .pcard.li .pc-body{padding:4px 0 4px 16px}
 .pcard.li .hfav{top:-8px;right:-12px}
 .pcard.li:focus-visible{outline-offset:4px}
+.pdock{flex:none;display:flex;flex-direction:column;gap:8px;padding:8px 16px 8px;background:var(--paper);border-top:1.5px solid var(--line);box-shadow:0 -8px 20px rgba(16,16,17,.06);position:relative;z-index:2}
+.pdock-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;width:100%;border:0;background:transparent;padding:0;text-align:left;color:var(--ink)}
 .in select{appearance:none;-webkit-appearance:none;cursor:pointer}
 .in:has(>select){position:relative;cursor:pointer;justify-content:flex-end}
 .in>select{position:absolute;inset:0;width:100%;height:100%;padding:0 40px 0 16px;border-radius:inherit;z-index:1}
@@ -1076,7 +1078,8 @@ VIEWS.chat = () => {
     if (m.t === 'brief') return `<div class="bubble-me self-end p-4 flex flex-col gap-2" style="width:86%"><div class="flex items-center justify-between"><span class="tag dk">${ic('doc', 16)}Briefing automático</span><span class="text-[13px] mut">${m.time} ✓✓</span></div><span class="text-[16px] font-bold">${esc(m.svc)}</span>${m.lines.map(l => `<span class="text-[13px]">${esc(l)}</span>`).join('')}<span class="text-[13px] font-bold">Orçamento: ${esc(m.budget)}</span>${m.att ? `<span class="text-[13px] mut flex items-center gap-1">${ic('image', 16)}${m.att} imagens de referência</span>` : ''}</div>`;
     if (m.t === 'text') return `<div class="${m.from === 'me' ? 'bubble-me self-end' : 'bubble-them self-start'} p-4 flex flex-col gap-1" style="max-width:80%"><span class="text-[13px]">${esc(m.text)}</span><span class="text-[13px] mut self-end">${m.time}</span></div>`;
     if (m.t === 'sys') return `<p class="text-[13px] mut flex items-center gap-2 justify-center text-center px-4">${ic('info', 16)}${esc(m.text)}</p>`;
-    if (m.t === 'proposal') {
+    if (m.t === 'proposal') return `<p class="text-[13px] mut flex items-center gap-2 justify-center text-center px-4">${ic('doc', 16)}Proposta #${m.id} enviada · fixada acima da caixa de mensagem</p>`;
+    if (m.t === 'proposal_old') {
       const acc = m.status === 'accepted', half = m.total / 2;
       return `<div class="card li overflow-hidden flex flex-col"><div class="flex items-center justify-between px-4 py-2" style="background:${acc ? 'var(--tint)' : '#F3FFD6'};border-bottom:1.5px solid var(--line)"><span class="text-[13px] font-bold">Proposta de serviço #${m.id}</span><span class="text-[16px] font-bold num">${brl(m.total)},00</span></div>
       <div class="flex flex-col gap-2 px-4 py-2">
@@ -1102,6 +1105,14 @@ VIEWS.chat = () => {
   <div class="flex gap-2"><button type="button" class="chip flex-1 text-[13px]" style="background:var(--tint);border-color:var(--tint);color:var(--pri-d);padding:0 8px" data-a="quick" data-msg="Podemos combinar a entrega no Bloco B?">${ic('pin', 16)}Combinar no Bloco B</button><button type="button" class="chip flex-1 text-[13px]" style="background:var(--tint);border-color:var(--tint);color:var(--pri-d);padding:0 8px" data-a="quick" data-msg="Que tal marcarmos a entrega para 28/out, às 12h?">${ic('cal', 16)}Marcar entrega</button></div>
   <p class="text-[13px] mut flex items-center gap-1 justify-center">${ic('lock', 16)}Conversa registrada para a segurança de ambos.</p>
 </main>
+${(() => { const m = c.msgs.find(x => x.t === 'proposal'); if (!m) return ''; const acc = m.status === 'accepted', half = m.total / 2, op = !!S.propOpen; return `<section class="pdock" aria-label="Proposta de serviço #${m.id}">
+  <button type="button" class="pdock-hd" data-a="propToggle" aria-expanded="${op}"><span class="flex items-center gap-2 min-w-0"><span class="tag ${acc ? '' : 'dk'}">${ic('doc', 16)}#${m.id}</span><span class="text-[13px] font-bold ellip">${acc ? 'Acordo aceito · aguardando sinal' : 'Proposta de serviço'}</span></span><span class="flex items-center gap-2 flex-none"><span class="text-[16px] font-bold num">${brl(m.total)},00</span><span style="display:inline-flex;transform:rotate(${op ? 180 : 0}deg);transition:transform .15s">${ic('down', 20)}</span></span></button>
+  ${op ? `<div class="flex flex-col gap-2" style="padding:0 0 8px">
+    <div class="flex items-center gap-2"><span class="flex items-center justify-center text-[13px] font-bold flex-none" style="width:24px;height:24px;border-radius:999px;background:var(--pri);color:#fff">1</span><span class="text-[13px] flex-1"><b>Sinal de 50%</b> + esboços</span><span class="text-[13px] font-bold num">${brl(half)}</span></div>
+    <div class="flex items-center gap-2"><span class="flex items-center justify-center text-[13px] font-bold flex-none" style="width:24px;height:24px;border-radius:999px;border:1.5px solid var(--line2)">2</span><span class="text-[13px] flex-1">Entrega final + 50% restante</span><span class="text-[13px] font-bold num">${brl(half)}</span></div>
+    <span class="text-[13px] mut flex items-center gap-1">${ic('info', 16)}Direitos de uso comercial inclusos</span></div>` : ''}
+  ${acc ? '' : `<div class="flex gap-2"><button type="button" class="btn sm" style="flex:1" data-a="adjust">Ajustar</button><button type="button" class="btn sm pri" style="flex:1.6" data-a="accept">Aceitar acordo</button></div>`}
+</section>`; })()}
 <form class="flex-none px-4 pt-2 pb-6 flex gap-2 items-center bg-white" style="border-top:1.5px solid var(--line)" id="chatForm">
   <button type="button" class="ib nb" aria-label="Anexar arquivo" data-a="toastMsg" data-msg="Anexo simulado no protótipo">${ic('attach', 24)}</button>
   <label class="in flex-1" style="border-radius:999px;width:auto;min-width:0" for="msg"><span class="sr">Mensagem</span><input id="msg" autocomplete="off" placeholder="Escreva uma mensagem…" class="text-[16px]" enterkeyhint="send"></label>
@@ -1297,6 +1308,7 @@ const A = {
   participants: d => openSheet('participants', {id:d.id}),
   evOpen: d => { S.evId = d.id; go('evento'); },
   evShare: () => toast('Link do evento copiado'),
+  propToggle: () => { S.propOpen = !S.propOpen; render(); },
   openProfile: d => { S.sheet = null; S.profile = d.id; S.ptab = 'servicos'; go('perfil'); },
   fTipo: d => { S.fd.tipo = d.id; render(); },
   fCat: d => { const c = S.fd.cats; const i = c.indexOf(d.id); i >= 0 ? c.splice(i, 1) : c.push(d.id); render(); },
