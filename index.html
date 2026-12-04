@@ -838,7 +838,7 @@ VIEWS.produto = () => {
   <div class="pd-sheet" style="flex:1 0 auto">
     <div class="flex items-center" style="gap:8px"><span class="tag">${esc(cat)}</span><span class="tag ${it.agenda ? 'okt' : ''}">${statusTag(it)}</span></div>
     <div class="flex flex-col" style="gap:4px">
-      <h1 style="margin:0;font:800 25px/32px var(--disp);letter-spacing:-.015em">${esc(it.title)}</h1>
+      <div class="flex items-start justify-between" style="gap:16px"><h1 style="margin:0;font:800 25px/32px var(--disp);letter-spacing:-.015em;min-width:0">${esc(it.title)}</h1><span class="flex flex-col items-end flex-none" style="text-align:right"><span class="text-[10px] mut" style="line-height:16px">${esc(lbl)}</span><span class="num" style="font:800 ${it.price ? '25px/32px' : '20px/28px'} var(--disp);color:var(--pri-d);white-space:nowrap">${esc(val)}</span></span></div>
       <p class="text-[13px] mut flex items-center" style="gap:4px;margin:0">${star}<b style="color:var(--ink)">${esc(it.rating)}</b>(${it.n} avaliações) · ${it.n + 9} pedidos feitos</p>
     </div>
     <div class="flex items-center" style="gap:16px;padding:8px;border-radius:24px;background:var(--soft)">
@@ -850,7 +850,6 @@ VIEWS.produto = () => {
   </div>
 </main>
 <div class="pd-bar" style="gap:16px">
-  <span class="flex flex-col flex-none"><span class="text-[13px] mut">${esc(lbl)}</span><span class="num" style="font:800 ${it.price ? '25px/32px' : '20px/28px'} var(--disp)">${esc(val)}</span></span>
   ${mine ? `<button type="button" class="btn" style="flex:1;min-width:0;min-height:56px;background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(91,33,196,.28)" data-a="tab" data-r="perfil-me">Gerenciar anúncio</button>`
   : `<button type="button" class="btn" style="flex:1;min-width:0;min-height:56px;padding:0 12px;background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(91,33,196,.28);white-space:nowrap" data-a="prodQuote" data-id="${it.id}">${CTA[it.type] || 'Pedir orçamento'}</button>`}
 </div>`;
