@@ -1594,8 +1594,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   var st=document.createElement('style');
   st.textContent='html,body{position:relative!important;inset:auto!important;overflow:hidden!important;margin:0}'+
    '.phone-wrap{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important}'+
-   '.nav{margin-bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 24px)!important}'+
-   '.pd-bar{padding-bottom:calc(max(24px,env(safe-area-inset-bottom,0px)) + 24px)!important}';
+   '.nav{margin-bottom:16px!important}'+
+   '.pd-bar{padding-bottom:24px!important}';
   document.head.appendChild(st);
   function fit(){
     var vv=window.visualViewport;
