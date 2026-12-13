@@ -181,7 +181,9 @@ button.card:hover{box-shadow:0 6px 18px rgba(74,26,163,.14)}
 .seg button[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--paper);color:var(--pri-d);font-weight:700;box-shadow:0 1px 6px rgba(16,16,17,.12)}
 .panel .seg button[aria-pressed="true"]{background:var(--pri);color:#fff}
 .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;background:var(--pri);color:#fff;font-size:13px;font-weight:700;padding:0 8px}
-.nav{height:80px;flex:none;display:flex;margin:0 16px 16px;padding:8px;border-radius:40px;background:var(--paper);box-shadow:0 12px 32px rgba(16,16,17,.16),0 0 0 1px var(--line);position:relative;z-index:6}
+.nav{height:80px;flex:none;display:flex;position:absolute!important;left:16px;right:16px;bottom:16px;margin:0;padding:8px;border-radius:40px;background:var(--paper);box-shadow:0 12px 32px rgba(16,16,17,.16),0 0 0 1px var(--line);z-index:6}
+.scroll:has(~ .nav)::after{content:"";display:block;flex:none;height:calc(96px + env(safe-area-inset-bottom,0px))}
+.navpad{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 .nav i.pub{width:56px;height:40px;border-radius:20px;background:#5B21C4;color:#fff;box-shadow:0 6px 16px rgba(91,33,196,.32);margin-top:-8px}
 .nav button.pubb{color:var(--ink);font-weight:800}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;min-height:56px;border:0;background:transparent;color:var(--mute)}
@@ -355,7 +357,7 @@ html,body{height:100%;margin:0;background:var(--soft,#F6F5F9);overscroll-behavio
 .phone{position:relative!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
 .phone-in{border-radius:0!important;--sat:env(safe-area-inset-top,0px)!important}
 .sbar{display:none!important}
-.nav{margin-bottom:max(16px,env(safe-area-inset-bottom,0px))!important}
+.nav{bottom:max(16px,env(safe-area-inset-bottom,0px))!important}
 .pd-bar{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))!important}
 @media (min-width:600px){.phone-wrap{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px rgba(16,16,17,.06)}}
 html,body{position:fixed;inset:0;overflow:hidden}
@@ -1021,7 +1023,7 @@ ${S.linksOpen ? '<button type="button" style="position:absolute;inset:0;border:0
   ${tabBody}
   </div>
 </main>
-<div class="flex-none flex" style="${mine ? 'display:none;' : ''}padding:8px 16px;gap:8px;border-top:1.5px solid var(--line);background:#fff">
+<div class="flex-none flex navpad" style="${mine ? 'display:none;' : ''}padding:8px 16px;gap:8px;border-top:1.5px solid var(--line);background:#fff">
   ${mine ? ''
   : `<button type="button" class="btn" style="flex:1;min-height:56px;background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(91,33,196,.28)" data-a="askQuote" data-id="">${ic('wa', 20)}Solicitar orçamento</button><button type="button" class="btn" style="width:56px;min-height:56px;padding:0;flex:none" aria-label="Indicar perfil" title="Indicar perfil" data-a="share" data-id="${id}">${ic('share', 20)}</button>`}
 </div>
@@ -1594,7 +1596,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   var st=document.createElement('style');
   st.textContent='html,body{position:relative!important;inset:auto!important;overflow:hidden!important;margin:0}'+
    '.phone-wrap{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important}'+
-   '.nav{margin-bottom:16px!important}'+
+   '.nav{bottom:16px!important}'+
    '.pd-bar{padding-bottom:24px!important}';
   document.head.appendChild(st);
   function fit(){
